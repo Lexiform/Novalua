@@ -123,6 +123,20 @@ export default function Index() {
     setResult(null);
   };
 
+  const downloadFile = () => {
+    if (!result?.obfuscatedCode) return;
+
+    const element = document.createElement("a");
+    const file = new Blob([result.obfuscatedCode], {
+      type: "text/plain;charset=utf-8",
+    });
+    element.href = URL.createObjectURL(file);
+    element.download = "obfuscated.lua";
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+  };
+
   return (
     <div className="flex h-screen w-full bg-[#0a0a0a] text-zinc-300 overflow-hidden relative">
       {/* Sidebar Overlay (Mobile) */}
