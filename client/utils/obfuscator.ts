@@ -316,6 +316,7 @@ export function obfuscate(code: string, options: Partial<ObfuscationOptions> = {
 - Variables renamed: ${namesEncrypted}
 - Functions wrapped: ${functionsWrapped}
 - VM Layers: ${opts.vm ? '2' : '0'}
+- Runtime embedded: ${opts.embedRuntime ? 'YES (RIP Performance)' : 'NO'}
 - Processing time: ~${Math.random() * 50 + 10}ms`;
 
   return {
