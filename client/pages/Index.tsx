@@ -32,6 +32,7 @@ export default function Index() {
     globalsToLocals: true,
     callReturn: false,
     argToVararg: false,
+    embedRuntime: false,
   });
 
   // Load history from localStorage
