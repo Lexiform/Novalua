@@ -204,6 +204,7 @@ export default function Index() {
               { key: "globalsToLocals" as const, label: "Globals to Locals" },
               { key: "callReturn" as const, label: "Call/Return" },
               { key: "argToVararg" as const, label: "Arg to Vararg" },
+              { key: "embedRuntime" as const, label: "Embed Runtime" },
             ].map(({ key, label }) => (
               <label
                 key={key}
