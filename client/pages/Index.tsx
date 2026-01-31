@@ -98,9 +98,29 @@ export default function Index() {
     }));
   };
 
-  const loadFromHistory = (item: HistoryItem) => {
-    setInputCode(item.code);
-    setIsSidebarOpen(false);
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const content = e.target?.result as string;
+      setInputCode(content);
+      setError(null);
+    };
+    reader.onerror = () => {
+      setError("Failed to read file");
+    };
+    reader.readAsText(file);
+  };
+
+  const clearInput = () => {
+    setInputCode("");
+    setError(null);
+  };
+
+  const clearOutput = () => {
+    setResult(null);
   };
 
   return (
