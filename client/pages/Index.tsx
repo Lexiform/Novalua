@@ -311,6 +311,23 @@ export default function Index() {
                 <div className="hidden md:block absolute top-2 left-4 text-[10px] text-zinc-600 uppercase font-bold tracking-widest z-10 pointer-events-none">
                   Input
                 </div>
+                <div className="absolute top-2 right-4 flex gap-2 z-10">
+                  <label className="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white cursor-pointer transition">
+                    UPLOAD
+                    <input
+                      type="file"
+                      accept=".lua,.txt"
+                      onChange={handleFileUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  <button
+                    onClick={clearInput}
+                    className="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white transition"
+                  >
+                    CLEAR
+                  </button>
+                </div>
                 <textarea
                   value={inputCode}
                   onChange={(e) => setInputCode(e.target.value)}
