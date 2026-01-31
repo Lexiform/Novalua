@@ -370,6 +370,12 @@ export default function Index() {
                       COPY
                     </button>
                     <button
+                      onClick={downloadFile}
+                      className="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white transition"
+                    >
+                      DOWNLOAD
+                    </button>
+                    <button
                       onClick={clearOutput}
                       className="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white transition"
                     >
