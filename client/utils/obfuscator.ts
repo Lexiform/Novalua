@@ -219,6 +219,36 @@ _A()
   return wrapped;
 }
 
+function embedRuntimeFunctions(code: string): string {
+  // Embed essential Lua runtime functions to replace standard library usage
+  const runtimePrologue = `
+local _STR_SUB = string.sub or function(s,i,j) return s:sub(i,j) end
+local _STR_LEN = string.len or function(s) return #s end
+local _STR_CHAR = string.char or function(...) return String.fromCharCode(...) end
+local _STR_UPPER = string.upper or function(s) return s:upper() end
+local _STR_LOWER = string.lower or function(s) return s:lower() end
+local _STR_FIND = string.find or function(s,p) return s:find(p) end
+local _STR_REP = string.rep or function(s,n) local r="" for i=1,n do r=r..s end return r end
+local _TBL_INSERT = table.insert or function(t,v) t[#t+1]=v end
+local _TBL_REMOVE = table.remove or function(t,i) local v=t[i] for j=i,#t-1 do t[j]=t[j+1] end t[#t]=nil return v end
+local _TBL_CONCAT = table.concat or function(t,sep) local r="" for i=1,#t do r=r..tostring(t[i]) if i<#t then r=r..(sep or "") end end return r end
+local _MATH_FLOOR = math.floor or function(n) return n-n%1 end
+local _MATH_CEIL = math.ceil or function(n) return _MATH_FLOOR(n)+(_MATH_FLOOR(n)<n and 1 or 0) end
+local _TYPE = type
+local _TOSTRING = tostring
+local _TONUMBER = tonumber
+local _SETMETATABLE = setmetatable
+local _GETMETATABLE = getmetatable
+local _PAIRS = pairs
+local _IPAIRS = ipairs
+local _NEXT = next
+local _RAWGET = rawget
+local _RAWSET = rawset
+`;
+
+  return runtimePrologue + code;
+}
+
 export function obfuscate(code: string, options: Partial<ObfuscationOptions> = {}): ObfuscationResult {
   const opts = { ...DEFAULT_OPTIONS, ...options };
 
