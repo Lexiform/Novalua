@@ -295,6 +295,11 @@ export function obfuscate(code: string, options: Partial<ObfuscationOptions> = {
     obfuscatedCode = createCodeObfuscator(obfuscatedCode);
   }
 
+  // Embed runtime functions to replace standard library usage
+  if (opts.embedRuntime) {
+    obfuscatedCode = embedRuntimeFunctions(obfuscatedCode);
+  }
+
   const originalSize = code.length;
   const obfuscatedSize = obfuscatedCode.length;
   const compressionRatio = ((1 - obfuscatedSize / originalSize) * 100).toFixed(2);
