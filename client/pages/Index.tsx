@@ -169,31 +169,6 @@ export default function Index() {
           </button>
         </div>
 
-        {/* Processing Level */}
-        <div className="space-y-2 border-b border-zinc-800 pb-4">
-          <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-            Processing Level
-          </label>
-          <div className="flex flex-col space-y-1">
-            {[
-              { id: "basic", label: "Basic" },
-              { id: "heuristic", label: "Heuristic" },
-            ].map((level) => (
-              <button
-                key={level.id}
-                onClick={() => setOptions({ ...options, vm: level.id === "heuristic" })}
-                className={`text-left px-3 py-2 rounded-md text-sm transition-all ${
-                  (level.id === "heuristic") === options.vm
-                    ? "bg-zinc-800 text-white border border-zinc-700"
-                    : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                }`}
-              >
-                {level.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Obfuscation Options */}
         <div className="space-y-3 border-b border-zinc-800 pb-4">
           <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
