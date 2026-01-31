@@ -348,12 +348,20 @@ export default function Index() {
                   Obfuscated
                 </div>
                 {result?.obfuscatedCode && (
-                  <button
-                    onClick={() => copyToClipboard(result.obfuscatedCode)}
-                    className="absolute top-2 right-4 text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white z-10 transition"
-                  >
-                    COPY
-                  </button>
+                  <div className="absolute top-2 right-4 flex gap-2 z-10">
+                    <button
+                      onClick={() => copyToClipboard(result.obfuscatedCode)}
+                      className="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white transition"
+                    >
+                      COPY
+                    </button>
+                    <button
+                      onClick={clearOutput}
+                      className="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-1 rounded hover:bg-zinc-700 hover:text-white transition"
+                    >
+                      CLEAR
+                    </button>
+                  </div>
                 )}
                 <div className="flex-1 overflow-auto p-4 md:p-10 md:pt-12 relative">
                   {loading ? (
