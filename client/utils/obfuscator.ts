@@ -12,6 +12,7 @@ export interface ObfuscationOptions {
   globalsToLocals: boolean;
   callReturn: boolean;
   argToVararg: boolean;
+  embedRuntime: boolean;
 }
 
 export interface ObfuscationResult {
