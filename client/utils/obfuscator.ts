@@ -42,6 +42,7 @@ const DEFAULT_OPTIONS: ObfuscationOptions = {
   globalsToLocals: true,
   callReturn: false,
   argToVararg: false,
+  embedRuntime: false,
 };
 
 // Variable name pool for obfuscation
