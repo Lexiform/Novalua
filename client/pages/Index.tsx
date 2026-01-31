@@ -206,29 +206,6 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Recent History */}
-        <div className="flex-1 space-y-2 overflow-y-auto">
-          <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-            Recent History
-          </label>
-          {history.length === 0 ? (
-            <p className="text-xs text-zinc-600 italic">No previous scans</p>
-          ) : (
-            <div className="space-y-1">
-              {history.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => loadFromHistory(item)}
-                  className="w-full text-left px-3 py-2 text-xs rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 truncate transition"
-                  title={item.name}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
         {/* Footer */}
         <div className="pt-4 border-t border-zinc-800 text-[10px] text-zinc-500 leading-tight shrink-0">
           <p>Offline-capable static obfuscation.</p>
