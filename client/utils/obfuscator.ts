@@ -145,7 +145,7 @@ function globalsToLocals(code: string): string {
   // Convert global variable accesses to local declarations
   const lines = code.split('\n');
   const globalVars = new Set<string>();
-  
+
   // Find all variable assignments
   const assignmentRegex = /\b([a-zA-Z_][a-zA-Z0-9_]*)\s*=/g;
   for (const line of lines) {
@@ -154,14 +154,67 @@ function globalsToLocals(code: string): string {
       globalVars.add(match[1]);
     }
   }
-  
+
   // Add local declarations at the beginning
   if (globalVars.size > 0) {
     const locals = Array.from(globalVars).join(', ');
     return `local ${locals}\n${code}`;
   }
-  
+
   return code;
+}
+
+function createVirtualMachine(code: string): string {
+  // Escape the original code as a string
+  const escapedCode = code
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, '\\n')
+    .replace(/\r/g, '\\r')
+    .replace(/\t/g, '\\t');
+
+  // Create bytecode representation
+  const bytecodeArray: number[] = [];
+  for (let i = 0; i < code.length; i++) {
+    bytecodeArray.push(code.charCodeAt(i));
+  }
+
+  // Generate obfuscated bytecode
+  const vmCode = `
+local _G, _ENV, _LOADSTRING, _LOAD = _G, _ENV, loadstring or load, load
+local function _VM()
+  local _BC = {${bytecodeArray.join(',')}}
+  local _STR = ""
+  for _I = 1, #_BC do _STR = _STR .. string.char(_BC[_I]) end
+  local _FUNC = (_LOADSTRING or _LOAD)(_STR)
+  return _FUNC and _FUNC()
+end
+return _VM()
+`;
+
+  return vmCode;
+}
+
+function createCodeObfuscator(code: string): string {
+  // Wrap code in an obfuscated executor with function chains
+  const lines = code.split('\n');
+  const obfuscatedLines: string[] = [];
+
+  for (const line of lines) {
+    if (line.trim() === '' || line.trim().startsWith('--')) {
+      continue;
+    }
+    obfuscatedLines.push(line);
+  }
+
+  // Create function wrapper chains
+  const wrapped = `
+local _A = function() ${obfuscatedLines.map(l => `\n  ${l}`).join('')}
+end
+_A()
+`;
+
+  return wrapped;
 }
 
 export function obfuscate(code: string, options: Partial<ObfuscationOptions> = {}): ObfuscationResult {
