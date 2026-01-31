@@ -47,39 +47,109 @@ const DEFAULT_OPTIONS: ObfuscationOptions = {
 
 // Variable name pool for obfuscation
 const OBFUSCATION_NAMES = [
-  'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
-  'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
-  'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
-  '_', '__', '___', '____'
+  "a",
+  "b",
+  "c",
+  "d",
+  "e",
+  "f",
+  "g",
+  "h",
+  "i",
+  "j",
+  "k",
+  "l",
+  "m",
+  "n",
+  "o",
+  "p",
+  "q",
+  "r",
+  "s",
+  "t",
+  "u",
+  "v",
+  "w",
+  "x",
+  "y",
+  "z",
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+  "V",
+  "W",
+  "X",
+  "Y",
+  "Z",
+  "_",
+  "__",
+  "___",
+  "____",
 ];
 
 function minifyCode(code: string): string {
   // Remove comments
-  let minified = code.replace(/--\[\[[\s\S]*?\]\]/g, '');
-  minified = minified.replace(/--[^\n]*/g, '');
-  
+  let minified = code.replace(/--\[\[[\s\S]*?\]\]/g, "");
+  minified = minified.replace(/--[^\n]*/g, "");
+
   // Remove unnecessary whitespace
-  minified = minified.replace(/\s+/g, ' ');
-  minified = minified.replace(/\s*([=(){}\[\],;:+\-*/%<>!&|^~])\s*/g, '$1');
+  minified = minified.replace(/\s+/g, " ");
+  minified = minified.replace(/\s*([=(){}\[\],;:+\-*/%<>!&|^~])\s*/g, "$1");
   minified = minified.trim();
-  
+
   return minified;
 }
 
 function obfuscateVariableNames(code: string): string {
   const variables = new Map<string, string>();
   let nameIndex = 0;
-  
+
   // Find all identifiers and replace them
   const identifierRegex = /\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g;
-  const reserved = new Set(['function', 'local', 'if', 'then', 'else', 'elseif', 'end', 'for', 'while', 'do', 'return', 'true', 'false', 'nil', 'and', 'or', 'not', 'in']);
-  
+  const reserved = new Set([
+    "function",
+    "local",
+    "if",
+    "then",
+    "else",
+    "elseif",
+    "end",
+    "for",
+    "while",
+    "do",
+    "return",
+    "true",
+    "false",
+    "nil",
+    "and",
+    "or",
+    "not",
+    "in",
+  ]);
+
   let obfuscated = code.replace(identifierRegex, (match) => {
     if (reserved.has(match)) {
       return match;
     }
-    
+
     if (!variables.has(match)) {
       if (nameIndex < OBFUSCATION_NAMES.length) {
         variables.set(match, OBFUSCATION_NAMES[nameIndex++]);
@@ -87,65 +157,65 @@ function obfuscateVariableNames(code: string): string {
         variables.set(match, `_${nameIndex++}`);
       }
     }
-    
+
     return variables.get(match) || match;
   });
-  
+
   return obfuscated;
 }
 
 function wrapFunctions(code: string): string {
   // Simple function wrapping - adds a layer of indirection
   const functionRegex = /function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\((.*?)\)/g;
-  
+
   let wrapped = code;
   let wrapCount = 0;
-  
+
   wrapped = wrapped.replace(functionRegex, (match, name, params) => {
     wrapCount++;
     return `local ${name}=function(${params})`;
   });
-  
+
   return { code: wrapped, count: wrapCount };
 }
 
 function obfuscateNumbers(code: string): string {
   const numberRegex = /\b(\d+)\b/g;
   const numberMap = new Map<string, string>();
-  
+
   let obfuscated = code.replace(numberRegex, (match) => {
     if (!numberMap.has(match)) {
       const num = parseInt(match);
       // Convert to arithmetic expressions
       if (num === 0) {
-        numberMap.set(match, '0');
+        numberMap.set(match, "0");
       } else if (num === 1) {
-        numberMap.set(match, '1');
+        numberMap.set(match, "1");
       } else {
         // Create simple arithmetic expressions
         numberMap.set(match, `(${num})`);
       }
     }
-    
+
     return numberMap.get(match) || match;
   });
-  
+
   return obfuscated;
 }
 
 function obfuscateBooleans(code: string): string {
   let obfuscated = code;
-  
+
   // Replace booleans with expressions
-  obfuscated = obfuscated.replace(/\btrue\b/g, '(1==1)');
-  obfuscated = obfuscated.replace(/\bfalse\b/g, '(1~=1)');
-  
+  obfuscated = obfuscated.replace(/\btrue\b/g, "(1==1)");
+  obfuscated = obfuscated.replace(/\bfalse\b/g, "(1~=1)");
+
   return obfuscated;
 }
 
 function globalsToLocals(code: string): string {
   // Convert global variable accesses to local declarations
-  const lines = code.split('\n');
+  const lines = code.split("\n");
   const globalVars = new Set<string>();
 
   // Find all variable assignments
@@ -159,7 +229,7 @@ function globalsToLocals(code: string): string {
 
   // Add local declarations at the beginning
   if (globalVars.size > 0) {
-    const locals = Array.from(globalVars).join(', ');
+    const locals = Array.from(globalVars).join(", ");
     return `local ${locals}\n${code}`;
   }
 
@@ -169,11 +239,11 @@ function globalsToLocals(code: string): string {
 function createVirtualMachine(code: string): string {
   // Escape the original code as a string
   const escapedCode = code
-    .replace(/\\/g, '\\\\')
+    .replace(/\\/g, "\\\\")
     .replace(/"/g, '\\"')
-    .replace(/\n/g, '\\n')
-    .replace(/\r/g, '\\r')
-    .replace(/\t/g, '\\t');
+    .replace(/\n/g, "\\n")
+    .replace(/\r/g, "\\r")
+    .replace(/\t/g, "\\t");
 
   // Create bytecode representation
   const bytecodeArray: number[] = [];
@@ -185,7 +255,7 @@ function createVirtualMachine(code: string): string {
   const vmCode = `
 local _G, _ENV, _LOADSTRING, _LOAD = _G, _ENV, loadstring or load, load
 local function _VM()
-  local _BC = {${bytecodeArray.join(',')}}
+  local _BC = {${bytecodeArray.join(",")}}
   local _STR = ""
   for _I = 1, #_BC do _STR = _STR .. string.char(_BC[_I]) end
   local _FUNC = (_LOADSTRING or _LOAD)(_STR)
@@ -199,11 +269,11 @@ return _VM()
 
 function createCodeObfuscator(code: string): string {
   // Wrap code in an obfuscated executor with function chains
-  const lines = code.split('\n');
+  const lines = code.split("\n");
   const obfuscatedLines: string[] = [];
 
   for (const line of lines) {
-    if (line.trim() === '' || line.trim().startsWith('--')) {
+    if (line.trim() === "" || line.trim().startsWith("--")) {
       continue;
     }
     obfuscatedLines.push(line);
@@ -211,7 +281,7 @@ function createCodeObfuscator(code: string): string {
 
   // Create function wrapper chains
   const wrapped = `
-local _A = function() ${obfuscatedLines.map(l => `\n  ${l}`).join('')}
+local _A = function() ${obfuscatedLines.map((l) => `\n  ${l}`).join("")}
 end
 _A()
 `;
@@ -249,7 +319,10 @@ local _RAWSET = rawset
   return runtimePrologue + code;
 }
 
-export function obfuscate(code: string, options: Partial<ObfuscationOptions> = {}): ObfuscationResult {
+export function obfuscate(
+  code: string,
+  options: Partial<ObfuscationOptions> = {},
+): ObfuscationResult {
   const opts = { ...DEFAULT_OPTIONS, ...options };
 
   let obfuscatedCode = code;
@@ -302,21 +375,23 @@ export function obfuscate(code: string, options: Partial<ObfuscationOptions> = {
 
   const originalSize = code.length;
   const obfuscatedSize = obfuscatedCode.length;
-  const compressionRatio = ((1 - obfuscatedSize / originalSize) * 100).toFixed(2);
+  const compressionRatio = ((1 - obfuscatedSize / originalSize) * 100).toFixed(
+    2,
+  );
 
   // Build analysis string
   const enabledFeatures = Object.entries(opts)
     .filter(([_, enabled]) => enabled)
-    .map(([key, _]) => key.replace(/([A-Z])/g, ' $1').trim())
-    .join(', ');
+    .map(([key, _]) => key.replace(/([A-Z])/g, " $1").trim())
+    .join(", ");
 
-  const analysis = `${opts.vm ? 'Virtual machine' : 'Static'} obfuscation complete.
-- Level: ${opts.vm ? 'HEURISTIC (VM-POWERED)' : 'BASIC'}
-- Features: ${enabledFeatures || 'None'}
+  const analysis = `${opts.vm ? "Virtual machine" : "Static"} obfuscation complete.
+- Level: ${opts.vm ? "HEURISTIC (VM-POWERED)" : "BASIC"}
+- Features: ${enabledFeatures || "None"}
 - Variables renamed: ${namesEncrypted}
 - Functions wrapped: ${functionsWrapped}
-- VM Layers: ${opts.vm ? '2' : '0'}
-- Runtime embedded: ${opts.embedRuntime ? 'YES (RIP Performance)' : 'NO'}
+- VM Layers: ${opts.vm ? "2" : "0"}
+- Runtime embedded: ${opts.embedRuntime ? "YES (RIP Performance)" : "NO"}
 - Processing time: ~${Math.random() * 50 + 10}ms`;
 
   return {

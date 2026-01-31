@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react";
-import { obfuscate, type ObfuscationOptions, type ObfuscationResult } from "@/utils/obfuscator";
+import {
+  obfuscate,
+  type ObfuscationOptions,
+  type ObfuscationResult,
+} from "@/utils/obfuscator";
 
 interface HistoryItem {
   id: string;
@@ -13,7 +17,9 @@ export default function Index() {
   const [result, setResult] = useState<ObfuscationResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [activeTab, setActiveTab] = useState<"code" | "stats" | "strings">("code");
+  const [activeTab, setActiveTab] = useState<"code" | "stats" | "strings">(
+    "code",
+  );
   const [mobileSubTab, setMobileSubTab] = useState<"input" | "output">("input");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,7 +70,7 @@ export default function Index() {
       setError("Please enter Lua code to obfuscate");
       return;
     }
-    
+
     setLoading(true);
     setError(null);
     setIsSidebarOpen(false);
@@ -162,7 +168,9 @@ export default function Index() {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center font-bold text-white text-sm">
               N
             </div>
-            <h1 className="text-lg font-bold tracking-tight text-white">NovaLua</h1>
+            <h1 className="text-lg font-bold tracking-tight text-white">
+              NovaLua
+            </h1>
           </div>
           <button
             className="md:hidden text-zinc-500 hover:text-white"
@@ -465,7 +473,9 @@ export default function Index() {
                     Extracted string literals from obfuscated code:
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">
-                    {Array.from(new Set(result.obfuscatedCode.match(/"[^"]*"/g) || []))
+                    {Array.from(
+                      new Set(result.obfuscatedCode.match(/"[^"]*"/g) || []),
+                    )
                       .slice(0, 20)
                       .map((str, idx) => (
                         <div
@@ -485,7 +495,9 @@ export default function Index() {
                       ))}
                   </div>
                   {!result.obfuscatedCode.match(/"[^"]*"/g) && (
-                    <p className="text-xs text-zinc-500 italic">No string literals found.</p>
+                    <p className="text-xs text-zinc-500 italic">
+                      No string literals found.
+                    </p>
                   )}
                 </div>
               ) : (
